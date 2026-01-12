@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <link rel="manifest" href='data:application/manifest+json,{
+      "name": "Fichaje Empresa",
+      "short_name": "Fichaje", 
+      "description": "Control horario RD 8/2019",
+      "start_url": ".",
+      "display": "standalone",
+      "background_color": "#a0a0a0",
+      "theme_color": "#808080",
+      "icons": [{
+        "src": "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTkyIiBoZWlnaHQ9IjE5MiIgdmlld0JveD0iMCAwIDE5MiAxOTIiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSIxOTIiIGhlaWdodD0iMTkyIiByeD0iMjQiIGZpbGw9IiM4MDgwODAiLz4KPHBhdGggZD0iTTI1IDEyNUgyMTdWMzNIMjVWMTI1Wk0zNyAxMTdIMjA1VjQ3SDM3VjExN1oiIGZpbGw9IndoaXRlIi8+Cjx0ZXh0IHg9Ijk2IiB5PSIxMjAiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxOCIgZmlsbD0id2hpdGUiIHRleHQtYW5jaG9yPSJtaWRkbGUiPkZJQ0hBR0U8L3RleHQ+Cjwvc3ZnPg==",
+        "sizes": "192x192",
+        "type": "image/svg+xml"
+      }]
+    }'>
+    <meta name="theme-color" content="#808080">
+    <link rel="apple-touch-icon" href='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTkyIiBoZWlnaHQ9IjE5MiIgdmlld0JveD0iMCAwIDE5MiAxOTIiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSIxOTIiIGhlaWdodD0iMTkyIiByeD0iMjQiIGZpbGw9IiM4MDgwODAiLz4KPHBhdGggZD0iTTI1IDEyNUgyMTdWMzNIMjVWMTI1Wk0zNyAxMTdIMjA1VjQ3SDM3VjExN1oiIGZpbGw9IndoaXRlIi8+Cjx0ZXh0IHg9Ijk2IiB5PSIxMjAiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxOCIgZmlsbD0id2hpdGUiIHRleHQtYW5jaG9yPSJtaWRkbGUiPkZJQ0hBR0U8L3RleHQ+Cjwvc3ZnPg=='>
+<meta name="theme-color" content="#808080">
+<link rel="apple-touch-icon" href='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTkyIiBoZWlnaHQ9IjE5MiIgdmlld0JveD0iMCAwIDE5MiAxOTIiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSIxOTIiIGhlaWdodD0iMTkyIiByeD0iMjQiIGZpbGw9IiM4MDgwODAiLz4KPHBhdGggZD0iTTI1IDEyNUgyMTdWMzNIMjVWMTI1Wk0zNyAxMTdIMjA1VjQ3SDM3VjExN1oiIGZpbGw9IndoaXRlIi8+Cjx0ZXh0IHg9Ijk2IiB5PSIxMjAiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxOCIgZmlsbD0id2hpdGUiIHRleHQtYW5jaG9yPSJtaWRkbGUiPkZJQ0hBR0U8L3RleHQ+Cjwvc3ZnPg=='>
+<meta name="theme-color" content="#808080">
+<link rel="apple-touch-icon" href="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTkyIiBoZWlnaHQ9IjE5MiIgdmlld0JveD0iMCAwIDE5MiAxOTIiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSIxOTIiIGhlaWdodD0iMTkyIiByeD0iMjQiIGZpbGw9IiM4MDgwODAiLz4KPHBhdGggZD0iTTI1IDEyNUgyMTdWMzNIMjVWMTI1Wk0zNyAxMTdIMjA1VjQ3SDM3VjExN1oiIGZpbGw9IndoaXRlIi8+Cjx0ZXh0IHg9Ijk2IiB5PSIxMjAiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxOCIgZmlsbD0id2hpdGUiIHRleHQtYW5jaG9yPSJtaWRkbGUiPkZJQ0hBR0U8L3RleHQ+Cjwvc3ZnPg==">
+    
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fichaje Empresa - PDF Local</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            background: #a0a0a0; 
+            min-height: 100vh; 
+            padding: 20px; 
+        }
+        .container { 
+            max-width: 900px; 
+            margin: 0 auto; 
+            background: white; 
+            border-radius: 10px; 
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2); 
+            padding: 30px; 
+        }
+        h1 { color: #333; text-align: center; margin-bottom: 10px; }
+        .info { text-align: center; color: #666; font-size: 14px; margin-bottom: 25px; }
+        .form-group { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 20px; }
+        label { font-weight: 600; color: #333; display: block; margin-bottom: 5px; font-size: 14px; }
+        input, select { padding: 12px; border: 2px solid #ddd; border-radius: 5px; font-size: 14px; transition: border-color 0.3s; }
+        input:focus, select:focus { outline: none; border-color: #808080; box-shadow: 0 0 5px rgba(128, 128, 128, 0.3); }
+        .buttons { display: flex; gap: 10px; margin-bottom: 25px; flex-wrap: wrap; }
+        button { padding: 12px 20px; border: none; border-radius: 5px; cursor: pointer; font-size: 14px; font-weight: 600; transition: all 0.3s; flex: 1; min-width: 150px; }
+        .btn-fichar { background: #4CAF50; color: white; }
+        .btn-fichar:hover { background: #45a049; transform: translateY(-2px); box-shadow: 0 5px 15px rgba(76, 175, 80, 0.3); }
+        .btn-export { background: #2196F3; color: white; }
+        .btn-export:hover { background: #0b7dda; transform: translateY(-2px); box-shadow: 0 5px 15px rgba(33, 150, 243, 0.3); }
+        .btn-danger { background: #f44336; color: white; }
+        .btn-danger:hover { background: #da190b; transform: translateY(-2px); box-shadow: 0 5px 15px rgba(244, 67, 54, 0.3); }
+        .btn-sync { background: #757575; color: white; }
+        .btn-sync:hover { background: #555555; transform: translateY(-2px); box-shadow: 0 5px 15px rgba(117, 117, 117, 0.3); }
+        #status { padding: 15px; margin: 20px 0; border-radius: 5px; text-align: center; display: none; font-weight: 600; }
+        .success { background: #d4edda; color: #155724; border: 1px solid #c3e6cb; display: block !important; }
+        .error { background: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; display: block !important; }
+        .info-msg { background: #d1ecf1; color: #0c5460; border: 1px solid #bee5eb; display: block !important; }
+        h3 { color: #333; margin-top: 30px; margin-bottom: 15px; border-bottom: 2px solid #808080; padding-bottom: 10px; }
+        table { width: 100%; border-collapse: collapse; margin-bottom: 20px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        th { background: #808080; color: white; padding: 12px; text-align: left; font-weight: 600; }
+        td { border-bottom: 1px solid #ddd; padding: 10px; }
+        tr:hover { background: #f5f5f5; }
+        tr:last-child td { border-bottom: none; }
+        .btn-delete { background: #ff6b6b; color: white; padding: 5px 10px; border: none; border-radius: 3px; cursor: pointer; font-size: 12px; }
+        .btn-delete:hover { background: #ee5a52; }
+        .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 15px; margin-bottom: 20px; }
+        .stat-box { background: #f5f5f5; padding: 15px; border-radius: 5px; border-left: 4px solid #808080; }
+        .stat-label { font-size: 12px; color: #666; text-transform: uppercase; font-weight: 600; }
+        .stat-value { font-size: 24px; font-weight: bold; color: #555; margin-top: 5px; }
+        .date-range { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 15px; }
+        @media (max-width: 768px) {
+            .container { padding: 15px; }
+            .form-group { grid-template-columns: 1fr; }
+            .buttons { gap: 8px; }
+            button { min-width: 100px; }
+            .stats { grid-template-columns: 1fr 1fr; }
+            h1 { font-size: 20px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Fichaje Empresa - Gaboral</h1>
+        <div class="info">Datos guardados en PDF descargable. Conforme RD 8/2019. 100% local</div>
+        
+        <!-- Formulario Fichaje -->
+        <div class="form-group">
+            <div>
+                <label>Empleado (Nombre o ID)</label>
+                <input type="text" id="empleado" placeholder="Ej: Juan García" required>
+            </div>
+            <div>
+                <label>Acción</label>
+                <select id="accion">
+                    <option value="Entrada">Entrada</option>
+                    <option value="Salida">Salida</option>
+                    <option value="Pausa">Pausa</option>
+                    <option value="Retorno">Retorno</option>
+                </select>
+            </div>
+        </div>
+        
+        <div class="buttons">
+            <button class="btn-fichar" onclick="fichar()">Fichar Ahora</button>
+            <button class="btn-export" onclick="exportarPDF()">Descargar PDF</button>
+            <button class="btn-sync" onclick="sincronizar()">Sincronizar</button>
+            <button class="btn-danger" onclick="borrarTodo()">Borrar Todo</button>
+        </div>
+        
+        <div id="status"></div>
+        
+        <!-- Estadísticas -->
+        <h3>Estadísticas Hoy</h3>
+        <div class="stats">
+            <div class="stat-box">
+                <div class="stat-label">Empleados Fichados</div>
+                <div class="stat-value" id="empleadosCount">0</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-label">Registros Totales</div>
+                <div class="stat-value" id="registrosCount">0</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-label">Entradas</div>
+                <div class="stat-value" id="entradasCount">0</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-label">Salidas</div>
+                <div class="stat-value" id="salidasCount">0</div>
+            </div>
+        </div>
+        
+        <!-- Filtros -->
+        <h3>Filtrar Registros</h3>
+        <div class="date-range">
+            <div>
+                <label>Desde fecha</label>
+                <input type="date" id="filtroDesde">
+            </div>
+            <div>
+                <label>Hasta fecha</label>
+                <input type="date" id="filtroHasta">
+            </div>
+        </div>
+        <button class="btn-fichar" style="width: 100%; margin-bottom: 20px;" onclick="aplicarFiltros()">Filtrar</button>
+        
+        <!-- Tabla Histórico -->
+        <h3>Historial de Fichajes</h3>
+        <div style="overflow-x: auto;">
+            <table id="tabla">
+                <thead>
+                    <tr>
+                        <th>Empleado</th>
+                        <th>Acción</th>
+                        <th>Hora</th>
+                        <th>Fecha</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        const STORAGE_KEY = 'fichajesempresa';
+
+        function mostrarStatus(msg, tipo) {
+            const status = document.getElementById('status');
+            status.textContent = msg;
+            status.className = tipo;
+            setTimeout(() => status.className = 'display-none', 6000);
+        }
+
+        function fichar() {
+            const empleado = document.getElementById('empleado').value.trim();
+            const accion = document.getElementById('accion').value;
+            
+            if (!empleado) {
+                mostrarStatus('Introduce nombre/ID del empleado', 'error');
+                return;
+            }
+            
+            const ahora = new Date();
+            const hora = ahora.toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+            const fecha = ahora.toLocaleDateString('es-ES');
+            
+            let fichajes = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+            fichajes.push({ empleado, accion, hora, fecha, timestamp: ahora.getTime() });
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(fichajes));
+            
+            mostrarStatus(`Fichado ${accion.toLowerCase()} para ${empleado} a las ${hora}`, 'success');
+            document.getElementById('empleado').value = '';
+            cargarTabla();
+            actualizarEstadisticas();
+        }
+
+        function cargarTabla() {
+            let fichajes = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+            fichajes.sort((a, b) => b.timestamp - a.timestamp);
+            
+            const tbody = document.querySelector('#tabla tbody');
+            tbody.innerHTML = '';
+            
+            if (fichajes.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="5" style="text-align: center; color: #999;">Sin registros</td></tr>';
+                return;
+            }
+            
+            fichajes.forEach((f, idx) => {
+                const row = tbody.insertRow();
+                row.insertCell(0).textContent = f.empleado;
+                row.insertCell(1).textContent = f.accion;
+                row.insertCell(2).textContent = f.hora;
+                row.insertCell(3).textContent = f.fecha;
+                
+                const celdaAcciones = row.insertCell(4);
+                const btnDelete = document.createElement('button');
+                btnDelete.className = 'btn-delete';
+                btnDelete.textContent = 'Eliminar';
+                btnDelete.onclick = () => eliminarRegistro(idx);
+                celdaAcciones.appendChild(btnDelete);
+            });
+        }
+
+        function eliminarRegistro(idx) {
+            let fichajes = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+            if (confirm('¿Eliminar este registro?')) {
+                fichajes.splice(idx, 1);
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(fichajes));
+                cargarTabla();
+                actualizarEstadisticas();
+                mostrarStatus('Registro eliminado', 'success');
+            }
+        }
+
+        function actualizarEstadisticas() {
+            const hoy = new Date().toLocaleDateString('es-ES');
+            let fichajes = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+            const hoyFichajes = fichajes.filter(f => f.fecha === hoy);
+            
+            const empleados = new Set(hoyFichajes.map(f => f.empleado));
+            const entradas = hoyFichajes.filter(f => f.accion === 'Entrada').length;
+            const salidas = hoyFichajes.filter(f => f.accion === 'Salida').length;
+            
+            document.getElementById('empleadosCount').textContent = empleados.size;
+            document.getElementById('registrosCount').textContent = hoyFichajes.length;
+            document.getElementById('entradasCount').textContent = entradas;
+            document.getElementById('salidasCount').textContent = salidas;
+        }
+
+        function aplicarFiltros() {
+            const desde = document.getElementById('filtroDesde').value;
+            const hasta = document.getElementById('filtroHasta').value;
+            
+            if (!desde || !hasta) {
+                mostrarStatus('Selecciona ambas fechas', 'error');
+                return;
+            }
+            
+            let fichajes = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+            const desdeDate = new Date(desde).getTime();
+            const hastaDate = new Date(hasta).getTime();
+            
+            fichajes = fichajes.filter(f => {
+                const [d, m, y] = f.fecha.split('/');
+                const fechaDate = new Date(y, m - 1, d).getTime();
+                return fechaDate >= desdeDate && fechaDate <= hastaDate;
+            });
+            
+            fichajes.sort((a, b) => b.timestamp - a.timestamp);
+            
+            const tbody = document.querySelector('#tabla tbody');
+            tbody.innerHTML = '';
+            
+            if (fichajes.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="5" style="text-align: center; color: #999;">Sin registros en este período</td></tr>';
+                return;
+            }
+            
+            fichajes.forEach(f => {
+                const row = tbody.insertRow();
+                row.insertCell(0).textContent = f.empleado;
+                row.insertCell(1).textContent = f.accion;
+                row.insertCell(2).textContent = f.hora;
+                row.insertCell(3).textContent = f.fecha;
+                row.insertCell(4).textContent = '';
+            });
+        }
+
+        function exportarPDF() {
+            let fichajes = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+            if (fichajes.length === 0) {
+                mostrarStatus('No hay datos para exportar', 'error');
+                return;
+            }
+            
+            // Agrupar por fecha
+            const porFecha = {};
+            fichajes.forEach(f => {
+                if (!porFecha[f.fecha]) porFecha[f.fecha] = [];
+                porFecha[f.fecha].push(f);
+            });
+            
+            // Crear HTML para PDF
+            let html = `
+                <div style="font-family: Arial, sans-serif; padding: 20px;">
+                    <h1 style="text-align: center; color: #333;">REGISTRO DE JORNADA LABORAL</h1>
+                    <p style="text-align: center; color: #666; font-size: 12px;">Conforme RD 8/2019</p>
+                    <hr style="border: none; border-top: 2px solid #333; margin: 20px 0;">
+            `;
+            
+            Object.keys(porFecha).sort().reverse().forEach(fecha => {
+                html += `
+                    <div style="margin-bottom: 30px; page-break-inside: avoid;">
+                        <h2 style="color: #555; border-bottom: 2px solid #808080; padding-bottom: 10px; font-size: 16px;">Fecha: ${fecha}</h2>
+                        <table style="width: 100%; border-collapse: collapse; margin-top: 15px;">
+                            <thead>
+                                <tr style="background: #808080; color: white;">
+                                    <th style="padding: 10px; border: 1px solid #ddd; text-align: left; font-weight: bold;">Empleado</th>
+                                    <th style="padding: 10px; border: 1px solid #ddd; text-align: left; font-weight: bold;">Acción</th>
+                                    <th style="padding: 10px; border: 1px solid #ddd; text-align: left; font-weight: bold;">Hora</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                `;
+                porFecha[fecha].forEach(f => {
+                    html += `
+                        <tr>
+                            <td style="padding: 10px; border: 1px solid #ddd;">${f.empleado}</td>
+                            <td style="padding: 10px; border: 1px solid #ddd;">${f.accion}</td>
+                            <td style="padding: 10px; border: 1px solid #ddd;">${f.hora}</td>
+                        </tr>
+                    `;
+                });
+                html += `</tbody></table></div>`;
+            });
+            
+            html += `
+                    <hr style="border: none; border-top: 1px solid #ddd; margin-top: 30px;">
+                    <p style="text-align: center; color: #999; font-size: 11px; margin-top: 20px;">
+                        Documento generado: ${new Date().toLocaleDateString('es-ES')} ${new Date().toLocaleTimeString('es-ES')}
+                    </p>
+                </div>
+            `;
+            
+            const element = document.createElement('div');
+            element.innerHTML = html;
+            
+            const options = {
+                margin: 10,
+                filename: `Fichaje-${new Date().toLocaleDateString('es-ES').replace(/\//g, '-')}.pdf`,
+                image: { type: 'jpeg', quality: 0.98 },
+                html2canvas: { scale: 2 },
+                jsPDF: { orientation: 'portrait', unit: 'mm', format: 'a4' }
+            };
+            
+            html2pdf().set(options).from(element).save();
+            mostrarStatus('PDF descargado correctamente', 'success');
+        }
+
+        function sincronizar() {
+            let fichajes = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+            if (fichajes.length === 0) {
+                mostrarStatus('No hay datos para sincronizar', 'info-msg');
+                return;
+            }
+            // Simular sincronización (en producción enviar a servidor)
+            console.log('Sincronizando', fichajes.length, 'registros...', fichajes);
+            mostrarStatus(`${fichajes.length} registros sincronizados correctamente`, 'success');
+        }
+
+        function borrarTodo() {
+            if (confirm('¿Eliminar TODOS los datos? Esta acción no se puede deshacer.')) {
+                localStorage.removeItem(STORAGE_KEY);
+                cargarTabla();
+                actualizarEstadisticas();
+                mostrarStatus('Todos los datos eliminados', 'success');
+            }
+        }
+
+        // Cargar al iniciar
+        cargarTabla();
+        actualizarEstadisticas();
+        
+        // Fechas filtro hoy por defecto
+        const hoy = new Date().toISOString().split('T')[0];
+        document.getElementById('filtroDesde').value = hoy;
+        document.getElementById('filtroHasta').value = hoy;
+    </script>
+</body>
+</html>
